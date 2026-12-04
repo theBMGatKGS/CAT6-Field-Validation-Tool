@@ -1,6 +1,6 @@
 // CAT 6 Field Validation Tool — service worker
 // Bump CACHE_NAME whenever the app shell changes so installed copies pick up the update.
-const CACHE_NAME = 'cat6-field-validation-00-01-000';
+const CACHE_NAME = 'cat6-field-validation-00-02-000';
 const SHELL = [
   './',
   './index.html',
