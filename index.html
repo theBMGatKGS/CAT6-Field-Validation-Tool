@@ -429,6 +429,26 @@
     border-top: 1px solid var(--border);
     line-height: 1.5;
   }
+  .tool-freq {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--amber);
+    margin-top: 8px;
+  }
+  .tool-freq span { font-size: 12px; color: var(--text-dim); font-weight: 400; }
+  .tool-src { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--amber); word-break: break-word; }
+  .tool-src:hover { text-decoration: underline; }
+  .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 8px 0 4px; }
+  .tier-card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
+  .tier-card h3 { margin: 0 0 8px; font-size: 16px; color: var(--white); }
+  .tier-card p, .tier-card li { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+  .tier-card ul { margin: 8px 0 0; padding-left: 18px; }
+  .src-list { font-size: 12.5px; line-height: 1.65; color: var(--text-dim); }
+  .src-list a { color: var(--amber); }
+  @media print {
+    a.tool-src::after, .src-list a::after { content: " (" attr(href) ")"; font-size: 9px; word-break: break-all; }
+  }
 
   /* ── COMPARISON TABLE ───────────────────────── */
   .comp-wrap { overflow-x: auto; margin-top: 20px; }
@@ -647,8 +667,8 @@
     <span class="meta-item"><strong>Standard:</strong> ANSI/TIA-568.2-D</span>
     <span class="meta-item"><strong>Cable:</strong> CAT 6 / TIA-568-B</span>
     <span class="meta-item"><strong>Context:</strong> New Construction / Rough-In</span>
-    <span class="meta-item"><strong>Rev:</strong> 1.0 · May 2026</span>
-    <span class="meta-item"><strong>App:</strong> Version 00.01.000</span>
+    <span class="meta-item"><strong>Rev:</strong> 1.1 · December 2026</span>
+    <span class="meta-item"><strong>App:</strong> Version 00.02.000</span>
   </div>
 </header>
 
@@ -674,7 +694,7 @@
       <div class="callout-icon">⚠️</div>
       <div class="callout-body">
         <strong>Certification vs. Verification — Know the Difference</strong>
-        <p>Budget tools (<$500) perform <em>verification</em>: wiremap, length, PoE detection, and link speed. They do NOT produce TIA-568 compliant certification reports, which require frequency-domain measurements (NEXT, insertion loss, return loss, delay skew). Formal certification requires a Level IIIe/IV accuracy tester or equivalent rental. Both phases are required for a complete closeout package.</p>
+        <p>Verification testers check wiremap, length, and usually PoE and link speed. Qualification testers add a frequency-based or traffic-based check of whether a link will support a stated Ethernet rate (1G, 2.5G, 5G, 10G). Neither produces a TIA-568 certification. Formal acceptance of new cabling requires a field certifier meeting ANSI/TIA-1152-A Level IIIe (Category 6 / 6A, 500 MHz) or Level 2G when Category 8, alien crosstalk, or DC resistance unbalance is specified. Rough-in verification and closeout certification are both required.</p>
       </div>
     </div>
 
@@ -736,14 +756,14 @@
         <div class="step-num">08</div>
         <div class="step-body">
           <div class="step-title">Escalate to Phase 2 at Closeout</div>
-          <div class="step-desc">All drops with Phase 1 PASS status are candidates for formal TIA-568 certification. Schedule the Fluke DSX rental (or certified contractor walkdown) for the final week of construction, after furniture is in and all patch cords are installed in final configuration.</div>
+          <div class="step-desc">All drops with Phase 1 PASS status are candidates for formal TIA-568 certification. Schedule a Level IIIe certifier rental — current examples are the Fluke DSX-602, Softing WireXpert 500, or TREND LanTEK IV 500 MHz — or a certified contractor walkdown, for the final week of construction, after the permanent link is complete. The Fluke DSX-600 is discontinued. A qualification test is not a substitute for this sweep.</div>
         </div>
       </li>
     </ol>
 
     <hr class="section-divider">
     <h3>Phase 2 — Formal TIA-568 Certification (Closeout)</h3>
-    <p style="color:var(--text-dim); font-size:13px; margin-bottom:16px;">Requires a Level IIIe / IV accuracy field tester (Fluke DSX-600 or equivalent). Tests the <em>permanent link</em> configuration (jack to patch panel, excluding patch cords).</p>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:16px;">Requires a field certifier meeting ANSI/TIA-1152-A Level IIIe (500 MHz) for Category 6 and 6A. Current examples: Fluke DSX-602, Softing WireXpert 500, TREND LanTEK IV 500 MHz, or equivalent. Use a Level 2G tester (Fluke DSX2-8000, Softing WireXpert 4500, AEM TestPro CV100, or equivalent) when the cabling is Category 8 or the specification requires alien crosstalk or DC resistance unbalance. Test the <em>permanent link</em> (jack to patch panel, excluding patch cords) unless the specification calls for channel or MPTL.</p>
 
     <div class="two-col">
       <div class="card">
@@ -785,14 +805,14 @@
               <div class="esc-stage">
                 <div class="esc-num">STAGE 2</div>
                 <div class="esc-title">Rent & Certify</div>
-                <div class="esc-desc">Full DSX sweep at closeout. All 11 parameters</div>
-                <span class="esc-tool">Fluke DSX-600 Rental</span>
+                <div class="esc-desc">Level IIIe sweep at closeout. All required permanent-link parameters</div>
+                <span class="esc-tool">DSX-602, WireXpert 500, or equivalent</span>
               </div>
               <div class="esc-stage">
                 <div class="esc-num">STAGE 3</div>
                 <div class="esc-title">Submit Reports</div>
-                <div class="esc-desc">LinkWare Live reports to owner &amp; engineer of record</div>
-                <span class="esc-tool">PDF + XML archive</span>
+                <div class="esc-desc">Native certifier report to the owner and engineer of record</div>
+                <span class="esc-tool">PDF + original data file</span>
               </div>
             </div>
           </div>
@@ -801,7 +821,7 @@
           <div class="callout-icon">✅</div>
           <div class="callout-body">
             <strong>Rental Economics</strong>
-            <p>A Fluke DSX-600 rents for ~$300–500/week from Microlease, TestEquity, or local AV/low-voltage vendors. For most construction projects, one week covers the full closeout sweep. Total cost: 5–7% of buying the instrument outright.</p>
+            <p>Rent a current Level IIIe certifier for the closeout week from a test-equipment house (TestEquity, Microlease, or a local low-voltage vendor). Confirm the weekly rate, that calibration is in date, and that the installed limits include ANSI/TIA-568.2-D (the DSX-602 product page still lists TIA-568-C.2). The Rev 1.0 guide cited about $300–500 per week for a DSX-600; reconfirm that figure for the model you rent. One week covers most projects, at a small fraction of the purchase price.</p>
           </div>
         </div>
       </div>
@@ -823,7 +843,37 @@
 
     <div class="section-label">Tool Selection Guide</div>
     <h2>Field Tester Comparison Matrix</h2>
-    <p style="color:var(--text-dim); font-size:14px; margin-bottom:24px;">Four tools across three budget tiers. The two-tool strategy (Scout Pro 3 + DSX-600 rental) provides the best cost-to-coverage ratio for new construction with formal closeout requirements.</p>
+    <p style="color:var(--text-dim); font-size:14px; margin-bottom:16px;">Verify every drop before it is concealed. Qualify an existing link when the question is whether it will carry a stated Ethernet rate. Certify every new permanent link at closeout. A qualification or verification report does not replace a TIA-568 certification, and a Category 6A certifier does not cover Category 8 or DC resistance unbalance unless the manufacturer says it does.</p>
+
+    <div class="tier-grid">
+      <div class="tier-card">
+        <h3>Verification</h3>
+        <p>Continuity and installation checks. Enough to catch split pairs, opens, and over-length runs before the walls close.</p>
+        <ul>
+          <li>Covers: wiremap, split pairs, TDR length. Many units add PoE detection and a live link-speed check.</li>
+          <li>Does not cover: insertion loss, NEXT, PSNEXT, ACR-F, return loss, or a standards pass/fail. No manufacturer warranty submittal.</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <h3>Qualification</h3>
+        <p>Answers “will this link support 1 / 2.5 / 5 / 10 Gigabit Ethernet?” Used for moves, adds, changes, and troubleshooting.</p>
+        <ul>
+          <li>Covers: wiremap and length, plus a frequency-based check of insertion loss, NEXT, and return loss against an Ethernet application (LinkIQ, SignalTEK QT), or a traffic test (NetAlly LANBERT). PoE load test on several of these units.</li>
+          <li>Does not cover: ANSI/TIA-568 or ISO/IEC 11801 category certification, alien crosstalk, or (unless the datasheet lists it) PSNEXT, ACR-F, and DC resistance unbalance.</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <h3>Certification · Level IIIe / 2G</h3>
+        <p>The closeout instrument. Compares the link to ANSI/TIA-568.2-D or ISO/IEC 11801 limits with a tester whose accuracy meets ANSI/TIA-1152-A.</p>
+        <ul>
+          <li>Level IIIe, 500 MHz: Category 6 and 6A / Class E and EA. Measures wiremap, length, insertion loss, NEXT, PSNEXT, ACR-F, return loss, delay, and delay skew.</li>
+          <li>Level 2G, about 2000 MHz and up: Category 8 / Class I and II. This is also where DC resistance unbalance and alien crosstalk show up — not on every 500 MHz certifier.</li>
+          <li>Does not cover, by itself: a live PoE load test or switch link negotiation. Those stay on a verifier or qualifier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="color:var(--text-dim); font-size:13px; margin:16px 0 24px;">The four cards below are the Rev 1.0 comparison. Prices were not re-quoted for this revision. The DSX-600 marks for accuracy, PoE, and link speed are corrected from Fluke’s current pages. Confirm the Klein, MicroScanner, and Pockethernet rows against the current datasheet before buying.</p>
 
     <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
 
@@ -868,9 +918,9 @@
 
       <div class="tool-card">
         <div class="tool-header">
-          <div class="tool-name">Pockethernet</div>
+          <div class="tool-name">Pockethernet 2</div>
           <div class="tool-maker">Pockethernet</div>
-          <div class="tool-price">~$165 <span>purchase</span></div>
+          <div class="tool-price">€249 <span>list, manufacturer shop</span></div>
         </div>
         <div class="tool-body">
           <div class="cap-row"><span class="cap-label">Wiremap / Pinout</span><span class="cap-val yes">✔ Yes</span></div>
@@ -881,26 +931,29 @@
           <div class="cap-row"><span class="cap-label">Link Speed</span><span class="cap-val yes">✔ 10/100/1G</span></div>
           <div class="cap-row"><span class="cap-label">Digital Report Output</span><span class="cap-val yes">✔ PDF via app</span></div>
           <div class="cap-row"><span class="cap-label">TIA-568 Certification</span><span class="cap-val no">✘ No</span></div>
-          <div class="tool-note">Best for: tech-forward teams who want app-based logging and PDF verification reports without a formal cert. Bluetooth to iOS/Android. Good paper trail for internal QC archives.</div>
+          <div class="tool-note">Best for: app-based logging and PDF verification reports without a formal cert. The current model links at up to 1 Gbit/s, can display advertised rates through 10G, and shows pair skew at 1000 Mbit/s. The manufacturer states this is not cable certification. The Rev 1.0 card priced an earlier unit at about $165.</div>
+          <a class="tool-src" href="https://pockethernet.com/">Pockethernet</a>
         </div>
       </div>
 
       <div class="tool-card">
         <div class="tool-header">
           <div class="tool-name">DSX-600</div>
-          <div class="tool-maker">Fluke Networks</div>
-          <div class="tool-price">~$400/wk <span>rental</span></div>
+          <div class="tool-maker">Fluke Networks · discontinued</div>
+          <div class="tool-price">~$400/wk <span>rental, Rev 1.0 figure</span></div>
         </div>
         <div class="tool-body">
           <div class="cap-row"><span class="cap-label">Wiremap / Pinout</span><span class="cap-val yes">✔ Yes</span></div>
           <div class="cap-row"><span class="cap-label">Split Pair Detection</span><span class="cap-val yes">✔ Yes</span></div>
           <div class="cap-row"><span class="cap-label">TDR Length</span><span class="cap-val yes">✔ Yes</span></div>
-          <div class="cap-row"><span class="cap-label">PoE Detection</span><span class="cap-val yes">✔ Yes</span></div>
-          <div class="cap-row"><span class="cap-label">PoE Class / Wattage</span><span class="cap-val yes">✔ Full</span></div>
-          <div class="cap-row"><span class="cap-label">Link Speed</span><span class="cap-val yes">✔ Full</span></div>
-          <div class="cap-row"><span class="cap-label">Digital Report Output</span><span class="cap-val yes">✔ LinkWare PDF/XML</span></div>
-          <div class="cap-row"><span class="cap-label">TIA-568 Certification</span><span class="cap-val yes">✔ Full — Level IV</span></div>
-          <div class="tool-note">Use at closeout only. Rental from TestEquity, Microlease, or ANIXTER. One week covers most projects. LinkWare Live generates owner-ready cert reports accepted by engineers of record and manufacturers for warranty.</div>
+          <div class="cap-row"><span class="cap-label">PoE class / load test</span><span class="cap-val no">✘ No</span></div>
+          <div class="cap-row"><span class="cap-label">DC loop resistance</span><span class="cap-val yes">✔ Yes</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val no">✘ No</span></div>
+          <div class="cap-row"><span class="cap-label">Link speed negotiation</span><span class="cap-val no">✘ Not a network test</span></div>
+          <div class="cap-row"><span class="cap-label">Digital Report Output</span><span class="cap-val yes">✔ LinkWare</span></div>
+          <div class="cap-row"><span class="cap-label">TIA-568 Certification</span><span class="cap-val yes">✔ Cat 6A · Level IIIe</span></div>
+          <div class="tool-note">Discontinued. Fluke points buyers to the DSX-602. Handbook: TIA-1152 Level IIIe and IEC 61935-1 Level IV for Cat 6A, 500 MHz. Does not certify Category 8, Class FA, alien crosstalk, or DC resistance unbalance, and it does not load-test PoE. The Rev 1.0 card called this “Level IV” and “full PoE”; that mixed the IEC accuracy level with a TIA level and overstated PoE.</div>
+          <a class="tool-src" href="https://www.flukenetworks.com/datacom-cabling/copper-testing/dsx-600-cableAnalyzer">Fluke DSX-600 product page</a>
         </div>
       </div>
 
@@ -915,22 +968,391 @@
             <th>Parameter</th>
             <th>Klein Scout Pro 3</th>
             <th>Fluke MicroScanner PoE</th>
-            <th>Pockethernet</th>
-            <th>Fluke DSX-600</th>
+            <th>Pockethernet 2</th>
+            <th>Fluke DSX-600 / 602</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="param-name">Price</td><td>~$130</td><td>~$375</td><td>~$165</td><td>~$400/wk rental</td></tr>
+          <tr><td class="param-name">Price</td><td>~$130 (Rev 1.0)</td><td>~$375 (Rev 1.0)</td><td>€249 list</td><td>DSX-600 rental figure, Rev 1.0</td></tr>
           <tr><td class="param-name">Wiremap</td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td></tr>
           <tr><td class="param-name">Split Pair Detection</td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td></tr>
           <tr><td class="param-name">TDR Length</td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td></tr>
-          <tr><td class="param-name">PoE Class (af/at/bt)</td><td><span class="half">~</span> Basic</td><td><span class="tick">✔</span> Full</td><td><span class="tick">✔</span> Full</td><td><span class="tick">✔</span> Full</td></tr>
-          <tr><td class="param-name">Link Speed (1G verify)</td><td><span class="cross">✘</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span></td></tr>
+          <tr><td class="param-name">PoE Class (af/at/bt)</td><td><span class="half">~</span> Basic</td><td><span class="tick">✔</span> Full</td><td><span class="tick">✔</span> Full</td><td><span class="cross">✘</span> No load test</td></tr>
+          <tr><td class="param-name">Link Speed (1G verify)</td><td><span class="cross">✘</span></td><td><span class="tick">✔</span></td><td><span class="tick">✔</span> Links at 1G</td><td><span class="cross">✘</span> Not a link test</td></tr>
           <tr><td class="param-name">Insertion Loss / NEXT</td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="tick">✔</span></td></tr>
+          <tr><td class="param-name">PSNEXT / ACR-F</td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="tick">✔</span></td></tr>
           <tr><td class="param-name">Return Loss / Delay Skew</td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="tick">✔</span></td></tr>
+          <tr><td class="param-name">DC resistance unbalance</td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td></tr>
           <tr><td class="param-name">PDF/Digital Report</td><td><span class="cross">✘</span></td><td><span class="half">~</span> Manual</td><td><span class="tick">✔</span> App</td><td><span class="tick">✔</span> LinkWare</td></tr>
-          <tr><td class="param-name">TIA-568 Certification</td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="tick">✔</span> Level IV</td></tr>
-          <tr><td class="param-name">Best Use Phase</td><td>Rough-in QC</td><td>Rough-in + PoE</td><td>Rough-in + Logging</td><td>Closeout Cert</td></tr>
+          <tr><td class="param-name">TIA-568 Certification</td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="cross">✘</span></td><td><span class="tick">✔</span> Level IIIe, 500 MHz</td></tr>
+          <tr><td class="param-name">Best Use Phase</td><td>Rough-in QC</td><td>Rough-in + PoE</td><td>Rough-in + Logging</td><td>Closeout Cert, Cat 6/6A</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="section-divider">
+    <h3>Certification testers — current field instruments</h3>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:16px;">These produce the permanent-link pass/fail a closeout package needs. Pick by frequency and by the measurements the specification actually names. Prices change; use the manufacturer page. A published spec that was not found is marked, not guessed.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+
+      <div class="tool-card recommended">
+        <div class="tool-header">
+          <span class="tool-rec-badge">Cat 6 / 6A</span>
+          <div class="tool-name">DSX-602</div>
+          <div class="tool-maker">Fluke Networks</div>
+          <div class="tool-freq">500 MHz <span>Cat 6A / Class EA</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Standards on the product page</span><span class="cap-val partial">TIA-568-C.2, TIA-1005</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, PSNEXT, ACR-F, RL, skew</span><span class="cap-val yes">✔ Listed</span></div>
+          <div class="cap-row"><span class="cap-label">DC loop resistance</span><span class="cap-val yes">✔ Yes</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val no">✘ No</span></div>
+          <div class="cap-row"><span class="cap-label">Alien crosstalk / TCL</span><span class="cap-val no">✘ No</span></div>
+          <div class="cap-row"><span class="cap-label">Category 8 / Class I–II</span><span class="cap-val no">✘ No</span></div>
+          <div class="tool-note">Current essential Cat 6A certifier. Replaces the discontinued DSX-600. Full two-way Cat 6A autotest in 10 seconds. The product page does not restate the accuracy level; the DSX-600 handbook for this series states TIA-1152 Level IIIe and IEC 61935-1 Level IV. Confirm the tester’s installed limits include ANSI/TIA-568.2-D before a submittal that cites that edition. Reports in LinkWare.</div>
+          <a class="tool-src" href="https://www.flukenetworks.com/datacom-cabling/copper-testing/dsx-602-cableanalyzer">Fluke DSX-602</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">DSX2-5000</div>
+          <div class="tool-maker">Fluke Networks · Versiv</div>
+          <div class="tool-freq">1000 MHz <span>Class FA</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Categories</span><span class="cap-val yes">✔ Cat 5e, 6, 6A, Class FA</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, PSNEXT, ACR-F, RL, skew</span><span class="cap-val yes">✔ Listed</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val yes">✔ Yes</span></div>
+          <div class="cap-row"><span class="cap-label">Alien crosstalk, TCL, ELTCTL</span><span class="cap-val yes">✔ Built in</span></div>
+          <div class="cap-row"><span class="cap-label">Category 8 / Level 2G</span><span class="cap-val no">✘ No</span></div>
+          <div class="tool-note">The middle Versiv copper module. Datasheet marks accuracy above IEC Level V at 1 GHz, and Level VI / 2G as not supported. Use it when the job needs Class FA, alien crosstalk, or PoE resistance unbalance and does not need Category 8.</div>
+          <a class="tool-src" href="https://www.flukenetworks.com/edocs/datasheet-dsx-8000-cableanalyzer.html">DSX CableAnalyzer Series datasheet</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">DSX2-8000</div>
+          <div class="tool-maker">Fluke Networks · Versiv</div>
+          <div class="tool-freq">2000 MHz <span>Cat 8 · Level 2G</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Standards</span><span class="cap-val yes">✔ TIA-568.2-D, ISO/IEC 11801</span></div>
+          <div class="cap-row"><span class="cap-label">Accuracy</span><span class="cap-val yes">✔ TIA-1152-A Level 2G</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, PSNEXT, ACR-F, RL, skew</span><span class="cap-val yes">✔ Listed</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val yes">✔ Pair and between pairs</span></div>
+          <div class="cap-row"><span class="cap-label">Alien crosstalk</span><span class="cap-val yes">✔ PS ANEXT, PS AACR-F</span></div>
+          <div class="cap-row"><span class="cap-label">Category 8</span><span class="cap-val yes">✔ Class I / II</span></div>
+          <div class="tool-note">Certifies Category 3 through 8 and ISO/IEC Class C through I/II. Also measures TCL, ELTCTL, CDNEXT, and CMRL. It does not load-test PoE or negotiate a switch link; those remain qualifier or verifier jobs. Fiber OLTS, OTDR, and inspection are optional Versiv modules.</div>
+          <a class="tool-src" href="https://www.flukenetworks.com/edocs/datasheet-dsx-8000-cableanalyzer.html">DSX CableAnalyzer Series datasheet</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">WireXpert 500</div>
+          <div class="tool-maker">Softing IT Networks</div>
+          <div class="tool-freq">500 MHz <span>Cat 6A · Level IIIe</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Standards as published</span><span class="cap-val yes">✔ TIA 568-D.2, ISO/IEC 11801</span></div>
+          <div class="cap-row"><span class="cap-label">Accuracy</span><span class="cap-val yes">✔ Exceeds TIA-1152-A Level IIIe</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, PSNEXT, ACR-F, RL, skew</span><span class="cap-val yes">✔ Listed</span></div>
+          <div class="cap-row"><span class="cap-label">DC loop resistance</span><span class="cap-val yes">✔ 0 to 40 Ω</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val partial">⚠ Optional</span></div>
+          <div class="cap-row"><span class="cap-label">Category 8 / Class F, FA, I, II</span><span class="cap-val no">✘ No</span></div>
+          <div class="tool-note">Category 6A certifier and the direct alternative to a DSX-602 for new horizontal cabling. ETL-verified to Level IIIe per Softing. Reports through eXport (PDF and CSV). Class FA, Category 8, and alien crosstalk require the WireXpert 4500, not this model.</div>
+          <a class="tool-src" href="https://itnetworks.softing.com/products/wirexpert-series/wirexpert-500">Softing WireXpert 500</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">WireXpert 4500</div>
+          <div class="tool-maker">Softing IT Networks</div>
+          <div class="tool-freq">2500 MHz <span>Cat 8 · Level 2G</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Standards as published</span><span class="cap-val yes">✔ TIA 568-D.2 Cat 8, ISO/IEC 11801</span></div>
+          <div class="cap-row"><span class="cap-label">Accuracy</span><span class="cap-val yes">✔ TIA-1152-A Level 2G</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, PSNEXT, ACR-F, RL, skew</span><span class="cap-val yes">✔ Listed</span></div>
+          <div class="cap-row"><span class="cap-label">Classes</span><span class="cap-val yes">✔ D, E, EA, F, FA, I, II</span></div>
+          <div class="cap-row"><span class="cap-label">Alien crosstalk</span><span class="cap-val yes">✔ Stated on the series page</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val partial">⚠ Optional</span></div>
+          <div class="tool-note">Copper and fiber certifier for data centers and Category 8. Frequency range published as 1–2500 MHz. Class I/II and fiber adapters are optional. Do not assume DC resistance unbalance is in the base kit; Softing’s comparison chart marks DCRU optional.</div>
+          <a class="tool-src" href="https://itnetworks.softing.com/products/wirexpert-series/wirexpert-4500/">Softing WireXpert 4500</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">LanTEK IV</div>
+          <div class="tool-maker">TREND Networks</div>
+          <div class="tool-freq">3000 MHz <span>Cat 8.1 / 8.2</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">LanTEK IV-S 3000</span><span class="cap-val yes">✔ Sweep to 3000 MHz</span></div>
+          <div class="cap-row"><span class="cap-label">Cat 8.1 and Cat 8.2</span><span class="cap-val yes">✔ Stated</span></div>
+          <div class="cap-row"><span class="cap-label">TCL and ELTCTL</span><span class="cap-val yes">✔ Stated</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val yes">✔ Stated</span></div>
+          <div class="cap-row"><span class="cap-label">500 MHz models</span><span class="cap-val partial">⚠ IV-S 500 and IV-L</span></div>
+          <div class="cap-row"><span class="cap-label">TIA-1152-A level</span><span class="cap-val partial">⚠ Not on the page reviewed</span></div>
+          <div class="tool-note">IV-S certifies copper and fiber; IV-L is copper only and is sold at 500 MHz. The 3000 MHz model is the one that certifies Cat 8.1 and Cat 8.2. A TIA-1152-A Level IIIe or 2G claim was not found on the product page, so it is not stated here. Alien crosstalk was also not found on that page. Reports in TREND AnyWARE Cloud.</div>
+          <a class="tool-src" href="https://www.trend-networks.com/product/lantek-iv-cable-certifier-series">TREND LanTEK IV</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">TestPro CV100</div>
+          <div class="tool-maker">AEM</div>
+          <div class="tool-freq">3000 MHz <span>0.1–3000 · Level 2G</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Standards</span><span class="cap-val yes">✔ ANSI/TIA-568.2-D, ISO 11801</span></div>
+          <div class="cap-row"><span class="cap-label">Accuracy</span><span class="cap-val yes">✔ TIA-1152-A IIIe and 2G</span></div>
+          <div class="cap-row"><span class="cap-label">IL, RL, NEXT, ACR-F, skew</span><span class="cap-val yes">✔ Listed</span></div>
+          <div class="cap-row"><span class="cap-label">DC resistance unbalance</span><span class="cap-val yes">✔ Loop and pair-to-pair</span></div>
+          <div class="cap-row"><span class="cap-label">TCL / ELTCTL</span><span class="cap-val yes">✔ Included in the Cat 6A autotest</span></div>
+          <div class="cap-row"><span class="cap-label">Also, with the right adapter</span><span class="cap-val partial">⚠ PoE load, multi-gig to 10G</span></div>
+          <div class="tool-note">Certifies Category 3 through Category 8. The platform brochure lists a 6-second Cat 6A autotest including TCL and resistance unbalance, and a 30-second Cat 8 Class II autotest. Multi-gig link speed and IEEE 802.3af/at/bt PoE load testing are separate functions, not a substitute for the certification autotest. Alien crosstalk was not confirmed in the sources reviewed. Fiber and single-pair Ethernet need adapters.</div>
+          <a class="tool-src" href="https://aem-test.com/products/testpro-cv100/">AEM TestPro CV100</a>
+          <a class="tool-src" href="https://aemnetworks.com/wp-content/uploads/2024/05/TestPro-Brochure-V260708.pdf">TestPro brochure (frequency, standards, measurements)</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout warn" style="margin-top:16px;">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-body">
+        <strong>VIAVI Certifier10G and Certifier40G are discontinued</strong>
+        <p>VIAVI lists both as discontinued, with support through 30 June 2029, so rental fleets may still have them. From the 2021 specifications sheet: Certifier10G is 1–500 MHz, ANSI/TIA-1152 Level IIIe, Category 5e/6/6A and Class D/E/EA, and does not do Class F/FA, fiber, or Category 8. Certifier40G is 1–2500 MHz, ANSI/TIA-1152 Level 2G, and adds Class F and FA. Both list wiremap, loop resistance, length, delay and delay skew, attenuation, NEXT, PSNEXT, ACR-F, PS ACR-F, and return loss. DC resistance unbalance is not on that sheet. Do not buy one new for a project that will outlast the support date.</p>
+        <a class="tool-src" href="https://www.viavisolutions.com/en-us/products/discontinued/certifier-discontinued">VIAVI Certifier (discontinued)</a>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+    <h3>Qualification testers</h3>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:16px;">Use these to decide whether installed cable will carry a specific Ethernet rate, and to load-test PoE. They are not the closeout certifier.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">LinkIQ / LinkIQ Duo</div>
+          <div class="tool-maker">Fluke Networks</div>
+          <div class="tool-freq">10GBASE-T <span>MHz sweep not published</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">What it qualifies</span><span class="cap-val yes">✔ 10M through 10GBASE-T</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, return loss, delay skew</span><span class="cap-val yes">✔ Users manual</span></div>
+          <div class="cap-row"><span class="cap-label">Wiremap, split pairs, TDR length</span><span class="cap-val yes">✔ To 305 m</span></div>
+          <div class="cap-row"><span class="cap-label">PoE</span><span class="cap-val yes">✔ Class 0–8 under load</span></div>
+          <div class="cap-row"><span class="cap-label">PSNEXT, ACR-F, DC unbalance</span><span class="cap-val partial">⚠ Not listed</span></div>
+          <div class="cap-row"><span class="cap-label">TIA-568 certification</span><span class="cap-val no">✘ No</span></div>
+          <div class="tool-note">Frequency-based qualification against IEEE 802.3 limits, not a bit-error traffic test. Fluke states there is no factory calibration certificate; a service center can run a performance test only. The unit saves up to 1000 results and exports them in LinkWare PC. The Duo model adds Wi-Fi 6E analysis. This is the qualification tier the Rev 1.0 guide did not include.</div>
+          <a class="tool-src" href="https://www.flukenetworks.com/edocs/linkiqtm-cablenetwork-tester">Fluke LinkIQ</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">SignalTEK QT</div>
+          <div class="tool-maker">TREND Networks</div>
+          <div class="tool-freq">400 MHz <span>RF sweep · to 10 Gb/s</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">What it qualifies</span><span class="cap-val yes">✔ 10M, 100M, 1G, 2.5G, 5G, 10G</span></div>
+          <div class="cap-row"><span class="cap-label">NEXT, return loss, insertion loss</span><span class="cap-val yes">✔ Datasheet</span></div>
+          <div class="cap-row"><span class="cap-label">Delay, delay skew, wiremap, TDR</span><span class="cap-val yes">✔ User guide</span></div>
+          <div class="cap-row"><span class="cap-label">PoE load</span><span class="cap-val yes">✔ To 90 W, 802.3af/at/bt</span></div>
+          <div class="cap-row"><span class="cap-label">PSNEXT, ACR-F, DC unbalance</span><span class="cap-val partial">⚠ Not listed</span></div>
+          <div class="cap-row"><span class="cap-label">TIA-568 certification</span><span class="cap-val no">✘ No</span></div>
+          <div class="tool-note">RF qualification to 400 MHz with pass/fail against a selected Ethernet speed. The QT Pro adds fiber qualification and a wider Wi-Fi survey. SignalTEK 10G is a different product: it measures bandwidth by sending traffic, not by this RF sweep. Reports go to TREND AnyWARE Cloud. Not a category certifier.</div>
+          <a class="tool-src" href="https://www.trend-networks.com/product/signaltek-qt-cable-qualification-series">TREND SignalTEK QT</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">LinkRunner AT</div>
+          <div class="tool-maker">NetAlly · formerly NetScout handhelds</div>
+          <div class="tool-freq">No RF cert <span>wiremap + traffic</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Wiremap, split pairs, TDR length</span><span class="cap-val yes">✔ Yes</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, PSNEXT, ACR-F, RL</span><span class="cap-val no">✘ Not published</span></div>
+          <div class="cap-row"><span class="cap-label">LANBERT (AT 3000)</span><span class="cap-val partial">⚠ Traffic, to 1G copper</span></div>
+          <div class="cap-row"><span class="cap-label">PoE and switch link</span><span class="cap-val yes">✔ Network troubleshooting</span></div>
+          <div class="cap-row"><span class="cap-label">TIA-568 certification</span><span class="cap-val no">✘ No — stated by NetAlly</span></div>
+          <div class="tool-note">NetScout’s current business is network performance monitoring, not a copper certifier. The handheld line is NetAlly. LinkRunner AT wiremaps and measures length and explicitly does not certify. LANBERT on the AT 3000 qualifies copper at 10/100/1G and fiber at 1G by sending Ethernet frames; that is not a TIA frequency-domain test and it is not 10GBASE-T on copper. LinkRunner 10G is a separate troubleshooter and also does not certify.</div>
+          <a class="tool-src" href="https://www.netally.com/knowledgebase/cable-testing-and-wire-mapping">NetAlly: cable testing is not certification</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">VDV II Pro</div>
+          <div class="tool-maker">TREND Networks · verification</div>
+          <div class="tool-freq">Verifier <span>no category cert</span></div>
+        </div>
+        <div class="tool-body">
+          <div class="cap-row"><span class="cap-label">Wiremap, opens, shorts, split pairs</span><span class="cap-val yes">✔ Yes</span></div>
+          <div class="cap-row"><span class="cap-label">TDR length and distance to fault</span><span class="cap-val yes">✔ Yes</span></div>
+          <div class="cap-row"><span class="cap-label">PoE presence and polarity</span><span class="cap-val yes">✔ Service detection</span></div>
+          <div class="cap-row"><span class="cap-label">Network rate and duplex</span><span class="cap-val yes">✔ Displayed</span></div>
+          <div class="cap-row"><span class="cap-label">IL, NEXT, return loss, skew</span><span class="cap-val no">✘ No</span></div>
+          <div class="cap-row"><span class="cap-label">TIA-568 certification</span><span class="cap-val no">✘ No</span></div>
+          <div class="tool-note">A current verifier alongside the Klein Scout and MicroScanner. Useful when the crew wants TDR distance-to-fault plus a cloud report (AnyWARE). It does not qualify bandwidth and it does not certify. PoE class under load was not confirmed on the product page reviewed; the page says voltage presence and polarity.</div>
+          <a class="tool-src" href="https://www.trend-networks.com/product/cable-verifiers-vdv-ii-series">TREND VDV II</a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider">
+    <h3>Certifier measurements</h3>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:8px;">“Listed” means the manufacturer’s page or datasheet names the measurement. A blank in a datasheet is shown as not listed, not as a no.</p>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Instrument</th>
+            <th>Max frequency</th>
+            <th>Categories and standards</th>
+            <th>IL, NEXT, PSNEXT, ACR-F, RL, skew</th>
+            <th>DC resistance unbalance</th>
+            <th>What it does not do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="param-name">Fluke DSX-602</td>
+            <td>500 MHz</td>
+            <td>Cat 3–6A; Class C, D, E, EA. Page cites TIA-568-C.2 or TIA-1005, and ISO/IEC 11801:2002.</td>
+            <td><span class="tick">✔</span> All listed, plus DC loop resistance</td>
+            <td><span class="cross">✘</span></td>
+            <td>Cat 8, Class F/FA/I/II, alien crosstalk, TCL, MPTL, PoE load test</td>
+          </tr>
+          <tr>
+            <td class="param-name">Fluke DSX2-5000</td>
+            <td>1000 MHz</td>
+            <td>Cat 5e, 6, 6A and Class FA. Accuracy marked above IEC Level V at 1 GHz.</td>
+            <td><span class="tick">✔</span> Plus TCL, ELTCTL, alien crosstalk</td>
+            <td><span class="tick">✔</span></td>
+            <td>Category 8 and TIA Level 2G</td>
+          </tr>
+          <tr>
+            <td class="param-name">Fluke DSX2-8000</td>
+            <td>2000 MHz</td>
+            <td>Cat 3–8 per ANSI/TIA-568.2-D; ISO/IEC Class C through I/II. TIA-1152-A Level 2G.</td>
+            <td><span class="tick">✔</span> Plus alien crosstalk, TCL, ELTCTL</td>
+            <td><span class="tick">✔</span></td>
+            <td>Not a PoE load tester or a switch-link tester</td>
+          </tr>
+          <tr>
+            <td class="param-name">Softing WireXpert 500</td>
+            <td>500 MHz</td>
+            <td>TIA 568-D.2 Cat 5e/6/6A; ISO/IEC 11801 Class D/E/EA. Exceeds TIA-1152-A Level IIIe.</td>
+            <td><span class="tick">✔</span> All listed</td>
+            <td><span class="half">~</span> Optional</td>
+            <td>Cat 8, Class F/FA/I/II, alien crosstalk</td>
+          </tr>
+          <tr>
+            <td class="param-name">Softing WireXpert 4500</td>
+            <td>2500 MHz</td>
+            <td>Cat 5e through Cat 8; Class D through I/II. Exceeds TIA-1152-A Level 2G.</td>
+            <td><span class="tick">✔</span> All listed. Alien crosstalk stated for this model.</td>
+            <td><span class="half">~</span> Optional</td>
+            <td>Class I/II and fiber adapters are optional</td>
+          </tr>
+          <tr>
+            <td class="param-name">TREND LanTEK IV-S 3000</td>
+            <td>3000 MHz</td>
+            <td>Cat 8.1 and Cat 8.2 stated. A 500 MHz model is sold separately. TIA-1152-A level not found on the page reviewed.</td>
+            <td>TCL, ELTCTL, wiremap, time-domain NEXT and return loss are stated. The full NEXT / PSNEXT / ACR-F list was not itemized on that page.</td>
+            <td><span class="tick">✔</span> Stated</td>
+            <td>Do not treat the 500 MHz IV-L as a Cat 8 tester. Alien crosstalk not found on the page reviewed.</td>
+          </tr>
+          <tr>
+            <td class="param-name">AEM TestPro CV100</td>
+            <td>3000 MHz</td>
+            <td>ANSI/TIA-568.2-D and ISO 11801. TIA-1152-A Levels IIIe and 2G. Cat 3–Cat 8.</td>
+            <td><span class="tick">✔</span> IL, RL, NEXT, ACR-F, delay skew, TCL. Brochure also says all mandatory and optional RF measurements in TIA and ISO/IEC.</td>
+            <td><span class="tick">✔</span> Loop and pair-to-pair</td>
+            <td>Alien crosstalk not confirmed here. Fiber and single-pair Ethernet need adapters.</td>
+          </tr>
+          <tr>
+            <td class="param-name">VIAVI Certifier10G</td>
+            <td>500 MHz</td>
+            <td>Discontinued; support to 30 June 2029. TIA-568-C.2 Cat 5e/6/6A; Class D/E/EA. Level IIIe.</td>
+            <td><span class="tick">✔</span> Listed on the 2021 sheet</td>
+            <td>Not listed</td>
+            <td>No Class F/FA, no fiber, no Cat 8</td>
+          </tr>
+          <tr>
+            <td class="param-name">VIAVI Certifier40G</td>
+            <td>2500 MHz</td>
+            <td>Discontinued; same support date. Adds Class F and FA. ANSI/TIA-1152 Level 2G.</td>
+            <td><span class="tick">✔</span> Same parameter list as the 10G sheet</td>
+            <td>Not listed</td>
+            <td>No longer sold new</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:28px;">Qualification and verification — what is actually measured</h3>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Instrument</th>
+            <th>Tier</th>
+            <th>Frequency or rate</th>
+            <th>Measurements named by the manufacturer</th>
+            <th>Cannot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="param-name">Fluke LinkIQ / Duo</td>
+            <td>Qualification</td>
+            <td>10BASE-T to 10GBASE-T. Sweep frequency in MHz is not published.</td>
+            <td>Insertion loss, return loss, NEXT, delay skew, length, wiremap. PoE Class 0–8 under load.</td>
+            <td>TIA-568 or ISO/IEC 11801 certification. PSNEXT, ACR-F, and DC resistance unbalance are not listed. No calibration certificate.</td>
+          </tr>
+          <tr>
+            <td class="param-name">TREND SignalTEK QT</td>
+            <td>Qualification</td>
+            <td>RF sweep to 400 MHz. Speeds 10 Mb/s to 10 Gb/s, including 2.5 and 5 Gb/s.</td>
+            <td>NEXT, return loss, insertion loss, propagation delay, delay skew, wiremap, TDR length. PoE load to 90 W.</td>
+            <td>Category certification. PSNEXT, ACR-F, and DC resistance unbalance are not listed.</td>
+          </tr>
+          <tr>
+            <td class="param-name">NetAlly LinkRunner AT</td>
+            <td>Verification. AT 3000 adds a traffic test.</td>
+            <td>LANBERT: 10/100/1G copper and 1G fiber. Not an RF certifier.</td>
+            <td>Wiremap, TDR length, opens, shorts, split pairs, reversed pairs. Switch and PoE troubleshooting.</td>
+            <td>Certification, stated by NetAlly. NEXT, insertion loss, return loss, ACR-F, and DC resistance unbalance are not published for this test. Not 10GBASE-T copper qualification.</td>
+          </tr>
+          <tr>
+            <td class="param-name">TREND VDV II Pro</td>
+            <td>Verification</td>
+            <td>No certification bandwidth.</td>
+            <td>Wiremap, TDR length, distance to fault, PoE voltage presence, network rate and duplex.</td>
+            <td>Insertion loss, NEXT, return loss, delay skew, and any category pass/fail.</td>
+          </tr>
+          <tr>
+            <td class="param-name">Pockethernet 2</td>
+            <td>Verification</td>
+            <td>Links at up to 1 Gbit/s. Displays advertised rates through 10G.</td>
+            <td>Wiremap, TDR, PoE class, pair skew at 1000 Mbit/s, RX SNR. PDF from the app.</td>
+            <td>Certification. The manual says the skew and SNR reading is not a certification.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -938,10 +1360,36 @@
     <div class="callout info" style="margin-top:24px;">
       <div class="callout-icon">💡</div>
       <div class="callout-body">
-        <strong>Recommended Two-Tool Strategy</strong>
-        <p>Purchase the <strong>Fluke MicroScanner PoE (~$375)</strong> for all in-progress verification. It handles PoE class, link speed, wiremap, and length — everything needed during rough-in. Rent the <strong>Fluke DSX-600 (~$400/wk)</strong> at closeout for the formal TIA-568 certification sweep. Total project cost: ~$775 for the first project. Subsequent projects: only the rental cost.</p>
+        <strong>Field acceptance — what to do</strong>
+        <p>For new Category 6 or 6A construction, keep the two-phase job. During rough-in, verify every drop before concealment with a wiremapper that sees split pairs and measures length (MicroScanner PoE when the drop also needs PoE class and a real 1000BASE-T link; a Scout or VDV II is enough for pinout and length only). At closeout, certify every permanent link with a Level IIIe tester: DSX-602, WireXpert 500, LanTEK IV at 500 MHz, or equivalent, to ANSI/TIA-568.2-D and to ISO/IEC 11801 where the specification says so. Rent it for the closeout week if the crew does not certify every week.</p>
+        <p style="margin-top:8px;">Step up to a Level 2G tester — DSX2-8000, WireXpert 4500, TestPro CV100, or a LanTEK IV-S 3000 — only when the cable is Category 8 / Class I or II, or the owner requires alien crosstalk or DC resistance unbalance. A DSX-602 or WireXpert 500 will not make those measurements. DC resistance unbalance is specified for PoE in the cabling standard and is recommended; ANSI/TIA-1152 does not currently require it as a field test, so call it out in the specification if the owner wants it.</p>
+        <p style="margin-top:8px;">Use a qualifier (LinkIQ or SignalTEK QT) for an existing link when the question is 2.5, 5, or 10 Gigabit, or when PoE must be proven under load. Do not submit that report as the TIA-568 certification. Submit the certifier’s own file — LinkWare, eXport, AnyWARE, or TestDataPro — as PDF plus the original data file, one passing result per drop. Before relying on it for a 15- to 25-year system warranty, check that the tester is on that cabling manufacturer’s approved list.</p>
       </div>
     </div>
+
+    <h3 style="margin-top:28px;">Sources</h3>
+    <p class="src-list">Manufacturer pages and datasheets used for the instruments added in Rev 1.1. Open them on a connected device; the app itself stays offline.</p>
+    <ul class="src-list">
+      <li><a href="https://www.flukenetworks.com/datacom-cabling/copper-testing/dsx-602-cableanalyzer">Fluke Networks — DSX-602 CableAnalyzer</a></li>
+      <li><a href="https://www.flukenetworks.com/datacom-cabling/copper-testing/dsx-600-cableAnalyzer">Fluke Networks — DSX-600 CableAnalyzer (discontinued)</a></li>
+      <li><a href="https://www.flukenetworks.com/edocs/datasheet-dsx-8000-cableanalyzer.html">Fluke Networks — DSX CableAnalyzer Series datasheet (DSX2-5000 and DSX2-8000)</a></li>
+      <li><a href="https://www.flukenetworks.com/blog/cabling-chronicles/dc-resistance-unbalance-what-you-need-know">Fluke Networks — DC resistance unbalance, and what TIA-1152 currently requires</a></li>
+      <li><a href="https://www.flukenetworks.com/edocs/linkiqtm-cablenetwork-tester">Fluke Networks — LinkIQ</a></li>
+      <li><a href="https://www.flukenetworks.com/knowledge-base/linkiq/calibration-linkiq">Fluke Networks — LinkIQ qualifies; it does not certify to TIA-568 or ISO/IEC 11801</a></li>
+      <li><a href="https://itnetworks.softing.com/products/wirexpert-series/wirexpert-500">Softing — WireXpert 500</a></li>
+      <li><a href="https://itnetworks.softing.com/products/wirexpert-series/wirexpert-4500/">Softing — WireXpert 4500</a></li>
+      <li><a href="https://itnetworks.softing.com/us/cabling-qualifiers-certifiers/wirexpert-series-comparison-chart">Softing — WireXpert comparison chart (DCRU optional)</a></li>
+      <li><a href="https://www.trend-networks.com/product/lantek-iv-cable-certifier-series">TREND Networks — LanTEK IV</a></li>
+      <li><a href="https://www.trend-networks.com/product/signaltek-qt-cable-qualification-series">TREND Networks — SignalTEK QT</a></li>
+      <li><a href="https://www.trend-networks.com/wp-content/uploads/2026/05/SignalTEK-QT-Series-Datasheet.pdf">TREND Networks — SignalTEK QT datasheet (400 MHz sweep)</a></li>
+      <li><a href="https://www.trend-networks.com/product/cable-verifiers-vdv-ii-series">TREND Networks — VDV II</a></li>
+      <li><a href="https://aem-test.com/products/testpro-cv100/">AEM — TestPro CV100</a></li>
+      <li><a href="https://aemnetworks.com/wp-content/uploads/2024/05/TestPro-Brochure-V260708.pdf">AEM — TestPro brochure (0.1–3000 MHz, TIA-568.2-D, TIA-1152-A Levels IIIe and 2G)</a></li>
+      <li><a href="https://www.viavisolutions.com/en-us/products/discontinued/certifier-discontinued">VIAVI — Certifier (discontinued)</a></li>
+      <li><a href="https://www.viavisolutions.com/en-us/literature/certifier-specifications-sheet-data-sheets-en.pdf">VIAVI — Certifier specifications sheet</a></li>
+      <li><a href="https://www.netally.com/knowledgebase/cable-testing-and-wire-mapping">NetAlly — LinkRunner cable test, not certification</a></li>
+      <li><a href="https://pockethernet.com/">Pockethernet</a></li>
+    </ul>
 
   </div>
 
@@ -1002,8 +1450,16 @@ A.  Prior to Substantial Completion, the Contractor shall perform
     Category 6 horizontal cabling.
 
 B.  Certification shall be performed using a field tester meeting 
-    <span class="ref">ANSI/TIA-1152-A Level IIIe or Level IV</span> accuracy requirements 
-    (e.g., Fluke Networks DSX CableAnalyzer series or equivalent).
+    <span class="ref">ANSI/TIA-1152-A Level IIIe</span> accuracy for Category 6 and 6A 
+    (500 MHz). Use <span class="ref">Level 2G</span> accuracy when the cabling is 
+    Category 8 or the specification requires alien crosstalk or DC 
+    resistance unbalance. Examples: Fluke Networks DSX CableAnalyzer 
+    series (DSX-602 for Category 6A; DSX2-8000 for Category 8), 
+    Softing WireXpert, TREND Networks LanTEK IV, AEM TestPro CV100, 
+    or equivalent. The tester's installed limits shall include 
+    <span class="ref">ANSI/TIA-568.2-D</span> and, where specified, 
+    <span class="ref">ISO/IEC 11801</span>. A verification or qualification 
+    report is not a substitute for this certification.
 
 C.  Each cable segment shall be tested in <span class="ref">Permanent Link</span> 
     configuration per ANSI/TIA-568.2-D and shall pass ALL 
@@ -1047,7 +1503,15 @@ C.  DC resistance per conductor on PoE-designated runs shall not
     shall be replaced, not re-terminated.
 
 D.  PoE verification results shall be documented per drop ID 
-    and included in the closeout package.</div>
+    and included in the closeout package.
+
+E.  Where the Owner requires it, measure DC resistance unbalance 
+    within a pair and between pairs. <span class="ref">ANSI/TIA-1152</span> does 
+    not currently require that measurement as a field test. It is a 
+    cabling parameter for Power over Ethernet, and only some 
+    certifiers measure it (for example DSX2-5000, DSX2-8000, and 
+    TestPro CV100). A PoE class reading from a verification tester 
+    does not replace it. The DSX-602 does not measure it.</div>
     </div>
 
     <div class="spec-block">
@@ -1061,8 +1525,9 @@ A.  At Substantial Completion, the Contractor shall submit to
 
     <span class="ref">1.  Certification Test Records</span>
         - One (1) passing TIA-568.2-D test result per cable segment
-        - Format: Fluke LinkWare Live report or equivalent 
-          exportable PDF and XML archive
+        - Format: the certifier's native report (Fluke LinkWare, 
+          Softing eXport, TREND AnyWARE, AEM TestDataPro, or 
+          equivalent) as PDF and the original data file
         - Organized by: Building / Floor / IDF / Drop ID
 
     <span class="ref">2.  As-Built Documentation</span>
@@ -1103,8 +1568,8 @@ C.  Test records shall be organized such that any individual
   </div>
 
   <div class="doc-footer">
-    <p>KGS Technical Reference · Rev 1.0 · May 2026 · ANSI/TIA-568.2-D Compliant</p>
-    <p>CAT 6 Field Validation Tool · Version 00.01.000 · 2026-10-12 · Combines the Field Validation Package and the Field Verification Checklist</p>
+    <p>KGS Technical Reference · Rev 1.1 · December 2026 · ANSI/TIA-568.2-D Compliant</p>
+    <p>CAT 6 Field Validation Tool · Version 00.02.000 · 2026-12-04 · Field tester guide updated from manufacturer pages</p>
     <p>Standards: <a href="#">ANSI/TIA-568.2-D</a> · <a href="#">ANSI/TIA-1152-A</a> · <a href="#">IEEE 802.3bt</a></p>
   </div>
 
@@ -1157,11 +1622,11 @@ C.  Test records shall be organized such that any individual
       <div class="hstep"><span class="hn">4</span><div><div class="ht">Copy spec language</div><p>Tab <b>④ Spec Language</b> has closeout clauses; use <b>Copy</b> on a block to paste it into a submittal or scope.</p></div></div>
       <div class="hstep"><span class="hn">5</span><div><div class="ht">Print or save</div><p>Use your browser's <b>Print</b> (or save as PDF) to keep a record of the completed checklist.</p></div></div>
       <h3 id="help-sop">Field SOP</h3>
-      <p>The procedure from the <b>CAT 6 Field Validation Package — KGS</b> (Rev 1.0, May 2026), unchanged. Tabs can be opened directly with the address, e.g. <code>index.html#sop</code>.</p>
+      <p>Rough-in verification, then a Level IIIe certification at closeout. Category 8, alien crosstalk, or DC resistance unbalance needs a Level 2G certifier. Open a tab from the address, e.g. <code>index.html#sop</code>.</p>
       <h3 id="help-checklist">Field Checklist</h3>
       <p>The <b>Structured Cabling Field Verification Checklist — CAT 5/5e/6/6A</b>, with its original form and logic. It can also be opened on its own as <code>checklist.html</code> (<code>index.html#checklist</code> opens the tab).</p>
       <h3 id="help-tools">Tool Comparison</h3>
-      <p>Side-by-side guide to field test tools from the KGS package, to choose a tester that meets the project's verification or certification requirement.</p>
+      <p>Verification, qualification, and certification, with the measurements each tier does and does not make. Instrument claims are taken from the manufacturer pages linked on the Tool Comparison tab. A figure that was not on those pages is marked, not filled in.</p>
       <h3 id="help-spec">Spec Language</h3>
       <p>Closeout specification paragraphs from the KGS package. <b>Copy</b> places the block's text on the clipboard.</p>
       <h3 id="help-faq">FAQs</h3>
@@ -1173,7 +1638,8 @@ C.  Test records shall be organized such that any individual
       <h3 id="help-disclaimer">Disclaimer</h3>
       <p><b>CAT 6 Field Validation Tool is a field reference</b>, provided as is, without warranty of any kind. It does not replace the project specification, the manufacturer's instructions or certified test results. <b>The user assumes all risks</b> arising from its use.</p>
       <h3 id="help-revisions">Revision log</h3>
-      <dl class="faq"><dt>00.01.000 · 2026-10-12</dt><dd>First release. Combines the <b>CAT 6 Field Validation Package — KGS</b> (Field SOP, Tool Comparison, Spec Language) and the <b>Structured Cabling Field Verification Checklist — CAT 5/5e/6/6A</b> (tab ② Field Checklist) into one app with their original look. Includes Quick Start, Help, the disclaimer, bundled fonts, offline use, app install and a Windows installer.</dd></dl>
+      <dl class="faq"><dt>00.02.000 · 2026-12-04</dt><dd>Tool comparison updated from current manufacturer pages. Adds Level IIIe and Level 2G certifiers (DSX-602, DSX2-5000, DSX2-8000, WireXpert 500 and 4500, LanTEK IV, TestPro CV100) and qualification testers (LinkIQ, SignalTEK QT, NetAlly LinkRunner). Notes that the DSX-600 and the VIAVI Certifier are discontinued. Corrects the DSX-600 “Level IV” and PoE marks. Service-worker cache bumped so installed copies pick up the change.</dd>
+      <dt>00.01.000 · 2026-10-12</dt><dd>First release. Combines the <b>CAT 6 Field Validation Package — KGS</b> (Field SOP, Tool Comparison, Spec Language) and the <b>Structured Cabling Field Verification Checklist — CAT 5/5e/6/6A</b> (tab ② Field Checklist) into one app with their original look. Includes Quick Start, Help, the disclaimer, bundled fonts, offline use, app install and a Windows installer.</dd></dl>
     </div>
   </div>
 </div>

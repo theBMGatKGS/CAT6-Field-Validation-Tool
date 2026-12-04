@@ -1,8 +1,8 @@
 {
   "name": "cat6-field-validation-tool",
   "productName": "CAT 6 Field Validation Tool",
-  "version": "0.1.0",
-  "appRevision": "00.01.000",
+  "version": "0.2.0",
+  "appRevision": "00.02.000",
   "description": "KGS CAT 6 Field Validation Package and Field Verification Checklist.",
   "author": "Brent",
   "private": true,
